@@ -9,5 +9,5 @@ metadata:
 spec:
   type: root
   profile:
-    displayName: Development group that owns applications and services
+    displayName: Development Group
   children: []
