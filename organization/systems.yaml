@@ -1,8 +1,11 @@
+---
 apiVersion: backstage.io/v1alpha1
 kind: System
 metadata:
   name: services
   description: Services that belong to the applications domain
+  annotations:
+    backstage.io/techdocs-ref: dir:.
 spec:
   owner: development
   domain: applications
