@@ -18,5 +18,5 @@ metadata:
 spec:
   type: service
   lifecycle: experimental
-  owner: user:development/guest
+  owner: development
   system: services
