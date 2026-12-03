@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: rhdh-catalog
+  description: Software templates and default organization entities
+spec:
+  targets:
+    - ./templates/catalog-info.yaml
+    - ./organization/catalog-info.yaml

@@ -1,0 +1,7 @@
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: applications
+  description: Applications onboarded through Developer Hub
+spec:
+  owner: development

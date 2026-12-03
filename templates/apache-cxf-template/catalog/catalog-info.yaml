@@ -1,0 +1,22 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: "${{ values.name }}"
+  description: Hello World REST endpoint with Spring Boot and Apache CXF OAuth2
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: "${{ values.organization }}/${{ values.name }}"
+    backstage.io/source-location: "url:https://github.com/${{ values.organization }}/${{ values.name }}/tree/main/"
+  tags:
+    - java
+    - spring-boot
+    - apache-cxf
+  links:
+    - url: "https://github.com/${{ values.organization }}/${{ values.name }}"
+      title: GitHub Repository
+      icon: github
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:development/guest
+  system: services

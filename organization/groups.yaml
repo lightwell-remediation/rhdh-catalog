@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: development
+  description: Development group that owns applications and services
+spec:
+  type: team
+  children: []
+  members:
+    - development/guest

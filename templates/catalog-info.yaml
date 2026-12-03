@@ -1,0 +1,8 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: software-templates
+  description: Software templates registered in the catalog
+spec:
+  targets:
+    - ./apache-cxf-template/template.yaml

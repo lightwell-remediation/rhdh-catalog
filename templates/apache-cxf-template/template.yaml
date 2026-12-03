@@ -1,0 +1,82 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: apache-cxf-hello-world
+  title: Apache CXF Hello World
+  description: >
+    Onboard a Spring Boot and Apache CXF Hello World service. The project name
+    replaces every lw-apache-cxf-sample reference from the source application,
+    and the repository is published to the GitHub organization you choose.
+  tags:
+    - java
+    - maven
+    - spring-boot
+    - apache-cxf
+spec:
+  owner: development
+  type: service
+  parameters:
+    - title: Application details
+      required:
+        - name
+        - organization
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Project and repository name. Replaces every lw-apache-cxf-sample reference in the generated source.
+          ui:autofocus: true
+          ui:field: EntityNamePicker
+        organization:
+          title: GitHub organization
+          type: string
+          description: GitHub organization where the repository is published.
+          default: lightwell-remediation
+          pattern: "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+  steps:
+    - id: declare-catalog-info
+      name: Declare catalog-info.yaml
+      action: fetch:template
+      input:
+        url: ./catalog
+        values:
+          name: ${{ parameters.name }}
+          organization: ${{ parameters.organization }}
+
+    - id: fetch-skeleton
+      name: Fetch skeleton
+      action: fetch:template
+      input:
+        url: ./skeleton
+        copyWithoutTemplating:
+          - .github/workflows/*
+          - .github/workflows/**
+        values:
+          name: ${{ parameters.name }}
+          organization: ${{ parameters.organization }}
+
+    - id: publish
+      name: Publish to GitHub
+      action: publish:github
+      input:
+        description: Hello World REST endpoint with Spring Boot and Apache CXF OAuth2
+        repoUrl: "github.com?owner=${{ parameters.organization }}&repo=${{ parameters.name }}"
+        repoVisibility: public
+        defaultBranch: main
+        protectDefaultBranch: false
+        gitCommitMessage: "chore: initial commit"
+
+    - id: register
+      name: Register in the catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps['publish'].output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps['publish'].output.remoteUrl }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}

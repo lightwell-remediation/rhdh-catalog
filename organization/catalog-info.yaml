@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: organization
+  description: Default organization entities
+spec:
+  targets:
+    - ./domains.yaml
+    - ./systems.yaml
+    - ./groups.yaml
+    - ./users.yaml
