@@ -49,6 +49,7 @@ Onboards the Spring Boot and Apache CXF service from [lw-apache-cxf-sample](http
 | --- | --- | --- |
 | Name |  | Project name, repository name, and every `lw-apache-cxf-sample` reference in the generated source |
 | GitHub organization | `lightwell-remediation` | GitHub organization that receives the repository |
+| Red Hat Dependency Analytics backend | `https://rhda.rhcloud.com` | Backend URL written to `.vscode/settings.json` for application scans |
 
 #### Workflow
 
@@ -68,6 +69,36 @@ The new repository keeps the sample source layout: Maven project, `settings.xml`
 component includes a TechDocs site (`mkdocs.yml` and `docs/`) so Developer Hub can publish
 documentation for every new project.
 
+### Spring Boot LW POC
+
+Onboards the Spring Boot proof of concept from [lw-spring-boot-sample](https://github.com/lightwell-remediation/lw-spring-boot-sample). The new component is owned by `development` and belongs to the `services` system.
+
+#### Parameters
+
+| Parameter | Default | Used for |
+| --- | --- | --- |
+| Name |  | Project name, repository name, and every `spring-boot-lw-poc` reference in the generated source |
+| GitHub organization | `lightwell-remediation` | GitHub organization that receives the repository |
+| Red Hat Dependency Analytics backend | `https://rhda.rhcloud.com` | Backend URL written to `.vscode/settings.json` for application scans |
+
+#### Workflow
+
+1. **Declare catalog-info.yaml** renders `templates/spring-boot-template/catalog/catalog-info.yaml` with the service component and an OpenAPI entity. The component provides `<name>-api`, and the API definition is loaded from `openapi/openapi.yaml`.
+2. **Fetch skeleton** renders `templates/spring-boot-template/skeleton/` into the repository contents. GitHub Actions workflow files are copied without templating.
+3. **Publish to GitHub** creates a public repository at `github.com/<organization>/<name>` on branch `main`.
+4. **Register component and API in the catalog** imports `/catalog-info.yaml` from that repository. Developer Hub registers both the service and the API from that file.
+
+#### Generated repository
+
+The new repository keeps the sample source layout: Maven project, `settings.xml`, OpenAPI contract, application and test sources, logos, agent guides, and these workflows:
+
+- `.github/workflows/sbom.yml`
+- `.github/workflows/upload-sbom.yml`
+
+`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`. The generated
+component includes a TechDocs site (`mkdocs.yml` and `docs/index.md`) that links to the
+documents already in `docs/`.
+
 ## Layout
 
 ```text
@@ -76,6 +107,10 @@ catalog-info.yaml
 templates/catalog-info.yaml
   Location for each software template
 templates/apache-cxf-template/
+  template.yaml
+  catalog/catalog-info.yaml
+  skeleton/
+templates/spring-boot-template/
   template.yaml
   catalog/catalog-info.yaml
   skeleton/

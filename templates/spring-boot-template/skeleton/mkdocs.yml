@@ -1,0 +1,21 @@
+site_name: "${{ values.name }}"
+site_description: Sample Spring Boot application with Lightwell integration
+repo_url: "https://github.com/${{ values.organization }}/${{ values.name }}"
+edit_uri: edit/main/docs
+
+nav:
+  - Home: index.md
+  - Architecture: ARCHITECTURE.md
+  - REST API: API.md
+  - Build and run: BUILD-AND-RUN.md
+  - Testing: TESTING.md
+  - Documentation: DOCUMENTATION.md
+  - Conventions: CONVENTIONS.md
+
+plugins:
+  - techdocs-core
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true

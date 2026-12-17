@@ -1,0 +1,95 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: spring-boot-lw-poc
+  title: Spring Boot LW POC
+  description: >
+    Onboard a Spring Boot proof of concept with an API-first OpenAPI contract. The
+    project name replaces every spring-boot-lw-poc reference from the source
+    application, and the repository is published to the GitHub organization you choose.
+    The new service and its OpenAPI definition are both registered in the catalog.
+  tags:
+    - java
+    - maven
+    - spring-boot
+spec:
+  owner: development
+  type: service
+  parameters:
+    - title: Application details
+      required:
+        - name
+        - organization
+        - dependencyAnalyticsBackendUrl
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Project and repository name. Replaces every spring-boot-lw-poc reference in the generated source.
+          ui:autofocus: true
+          ui:field: EntityNamePicker
+        organization:
+          title: GitHub organization
+          type: string
+          description: GitHub organization where the repository is published.
+          default: lightwell-remediation
+          pattern: "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        dependencyAnalyticsBackendUrl:
+          title: Red Hat Dependency Analytics backend
+          type: string
+          description: >
+            URL of the Red Hat Dependency Analytics service that scans the application.
+            The default is the backend maintained by Red Hat.
+          default: https://rhda.rhcloud.com
+          format: uri
+  steps:
+    - id: declare-catalog-info
+      name: Declare catalog-info.yaml
+      action: fetch:template
+      input:
+        url: ./catalog
+        values:
+          name: ${{ parameters.name }}
+          organization: ${{ parameters.organization }}
+
+    - id: fetch-skeleton
+      name: Fetch skeleton
+      action: fetch:template
+      input:
+        url: ./skeleton
+        copyWithoutTemplating:
+          - .github/workflows/*
+          - .github/workflows/**
+        values:
+          name: ${{ parameters.name }}
+          organization: ${{ parameters.organization }}
+          dependencyAnalyticsBackendUrl: ${{ parameters.dependencyAnalyticsBackendUrl }}
+
+    - id: publish
+      name: Publish to GitHub
+      action: publish:github
+      input:
+        description: Sample Spring Boot application with an API-first OpenAPI contract
+        repoUrl: "github.com?owner=${{ parameters.organization }}&repo=${{ parameters.name }}"
+        repoVisibility: public
+        defaultBranch: main
+        protectDefaultBranch: false
+        gitCommitMessage: "chore: initial commit"
+
+    - id: register
+      name: Register component and API in the catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps['publish'].output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps['publish'].output.remoteUrl }}
+      - title: Open component in catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}
+      - title: Open API in catalog
+        icon: catalog
+        entityRef: api:${{ parameters.name }}-api

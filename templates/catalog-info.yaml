@@ -6,3 +6,4 @@ metadata:
 spec:
   targets:
     - ./apache-cxf-template/template.yaml
+    - ./spring-boot-template/template.yaml
