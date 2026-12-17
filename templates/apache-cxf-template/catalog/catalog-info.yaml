@@ -7,6 +7,9 @@ metadata:
     backstage.io/techdocs-ref: dir:.
     github.com/project-slug: "${{ values.organization }}/${{ values.name }}"
     backstage.io/source-location: "url:https://github.com/${{ values.organization }}/${{ values.name }}/tree/main/"
+    backstage.io/kubernetes-namespace: "lightwell-agents"
+    backstage.io/kubernetes-label-selector: "app.kubernetes.io/part-of=lightwell"
+    tekton.dev/cicd: "true"
   tags:
     - java
     - spring-boot

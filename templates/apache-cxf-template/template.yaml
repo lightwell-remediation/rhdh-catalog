@@ -20,6 +20,7 @@ spec:
       required:
         - name
         - organization
+        - dependencyAnalyticsBackendUrl
       properties:
         name:
           title: Name
@@ -33,6 +34,14 @@ spec:
           description: GitHub organization where the repository is published.
           default: lightwell-remediation
           pattern: "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        dependencyAnalyticsBackendUrl:
+          title: Red Hat Dependency Analytics backend
+          type: string
+          description: >
+            URL of the Red Hat Dependency Analytics service that scans the application.
+            The default is the backend maintained by Red Hat.
+          default: https://rhda.rhcloud.com
+          format: uri
   steps:
     - id: declare-catalog-info
       name: Declare catalog-info.yaml
@@ -54,6 +63,7 @@ spec:
         values:
           name: ${{ parameters.name }}
           organization: ${{ parameters.organization }}
+          dependencyAnalyticsBackendUrl: ${{ parameters.dependencyAnalyticsBackendUrl }}
 
     - id: publish
       name: Publish to GitHub
