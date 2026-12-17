@@ -4,4 +4,9 @@ target/
 .classpath
 .project
 .settings/
-.vscode/
+# Ignore everything inside .vscode/
+.vscode/*
+
+# Except these two files
+!.vscode/settings.json
+!.vscode/extensions.json
