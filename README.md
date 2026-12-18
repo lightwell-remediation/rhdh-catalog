@@ -43,6 +43,8 @@ its `template.yaml` to `templates/catalog-info.yaml`.
 
 Onboards the Spring Boot and Apache CXF service from [lw-apache-cxf-sample](https://github.com/lightwell-remediation/lw-apache-cxf-sample). The new component is owned by `development` and belongs to the `services` system.
 
+The skeleton also carries the authorization-code side of the sample (`AuthorizationServerConfig` and `AuditedCodeDataProvider`, as in [lw-apache-cxf-demo-template](https://github.com/lightwell-remediation/lw-apache-cxf-demo-template)). Without it the application only validates bearer tokens and never runs the part of `cxf-rt-rs-security-oauth2` the CVEs are about, so a remediation has no reachable defect to write a failing test against and ends as `not-demonstrable`.
+
 #### Parameters
 
 | Parameter | Default | Used for |
