@@ -28,13 +28,6 @@ mvn -version
 
 `mvn -version` must report Java 17 or newer from a JDK that includes `javac`. A JRE is not enough: without `javac` and `lib/ct.sym`, compilation fails with `release version 17 not supported`.
 
-Before building, configure Maven access to the Lightwell repositories:
-
-```bash
-export LW_USERNAME="REPLACE_WITH_YOUR_LW_USERNAME"
-export LW_PASSWORD="REPLACE_WITH_YOUR_LW_PASSWORD"
-```
-
 Always pass the configuration file `settings.xml`:
 
 ```bash

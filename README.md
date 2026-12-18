@@ -45,11 +45,22 @@ Onboards the Spring Boot and Apache CXF service from [lw-apache-cxf-sample](http
 
 #### Parameters
 
+The form has two steps.
+
+**Application details**
+
 | Parameter | Default | Used for |
 | --- | --- | --- |
 | Name |  | Project name, repository name, and every `lw-apache-cxf-sample` reference in the generated source |
 | GitHub organization | `lightwell-remediation` | GitHub organization that receives the repository |
+
+**Dependency resolution**
+
+| Parameter | Default | Used for |
+| --- | --- | --- |
 | Red Hat Dependency Analytics backend | `https://rhda.rhcloud.com` | Backend URL written to `.vscode/settings.json` for application scans |
+| Artifact Repository Manager | Nexus | Maven `settings.xml` repository manager integrated with Lightwell Network. Choices: Nexus, JFrog Artifactory |
+| Artifact repository URL | `https://nexus-nexus.apps-crc.testing/repository/maven-public/` | Full repository URL written into the Maven mirror, repository, and plugin repository. Ids are prefixed with the manager type |
 
 #### Workflow
 
@@ -75,11 +86,22 @@ Onboards the Spring Boot proof of concept from [lw-spring-boot-sample](https://g
 
 #### Parameters
 
+The form has two steps.
+
+**Application details**
+
 | Parameter | Default | Used for |
 | --- | --- | --- |
 | Name |  | Project name, repository name, and every `spring-boot-lw-poc` reference in the generated source |
 | GitHub organization | `lightwell-remediation` | GitHub organization that receives the repository |
+
+**Dependency resolution**
+
+| Parameter | Default | Used for |
+| --- | --- | --- |
 | Red Hat Dependency Analytics backend | `https://rhda.rhcloud.com` | Backend URL written to `.vscode/settings.json` for application scans |
+| Artifact Repository Manager | Nexus | Maven `settings.xml` repository manager integrated with Lightwell Network. Choices: Nexus, JFrog Artifactory |
+| Artifact repository URL | `https://nexus-nexus.apps-crc.testing/repository/maven-public/` | Full repository URL written into the Maven mirror, repository, and plugin repository. Ids are prefixed with the manager type |
 
 #### Workflow
 

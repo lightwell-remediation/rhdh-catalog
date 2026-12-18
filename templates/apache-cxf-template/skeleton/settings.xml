@@ -4,86 +4,55 @@
                               https://maven.apache.org/xsd/settings-1.2.0.xsd">
 
     <!--
-      Red Hat Lightwell Network Maven configuration.
+      ${{ values.artifactRepositoryManager }} Maven configuration.
       Use: mvn -s settings.xml <goal>
-      Credentials: export LW_USERNAME and LW_PASSWORD (see docs/BUILD-AND-RUN.md).
+
+      Mirror: all remote repositories and plugins resolve through the repository URL.
     -->
 
-    <servers>
-        <server>
-            <id>lightwell-validated</id>
-            <username>${env.LW_USERNAME}</username>
-            <password>${env.LW_PASSWORD}</password>
-        </server>
-        <server>
-            <id>lightwell-remediated</id>
-            <username>${env.LW_USERNAME}</username>
-            <password>${env.LW_PASSWORD}</password>
-        </server>
-        <server>
-            <id>lightwell-predisclosure</id>
-            <username>${env.LW_USERNAME}</username>
-            <password>${env.LW_PASSWORD}</password>
-        </server>        
-    </servers>
+    <mirrors>
+        <mirror>
+            <id>${{ values.artifactRepositoryManager }}-maven-public</id>
+            <name>${{ values.artifactRepositoryManager }} Maven Public</name>
+            <url>${{ values.artifactRepositoryUrl }}</url>
+            <mirrorOf>*</mirrorOf>
+        </mirror>
+    </mirrors>
 
     <profiles>
         <profile>
-            <id>lightwell-validated</id>
+            <id>${{ values.artifactRepositoryManager }}</id>
             <repositories>
                 <repository>
-                    <id>lightwell-validated</id>
-                    <name>Red Hat Lightwell Network - Validated</name>
-                    <url>https://packages.redhat.com/lightwell/java/validated</url>
+                    <id>${{ values.artifactRepositoryManager }}-maven-public</id>
+                    <name>${{ values.artifactRepositoryManager }} Maven Public</name>
+                    <url>${{ values.artifactRepositoryUrl }}</url>
                     <releases>
                         <enabled>true</enabled>
                     </releases>
                     <snapshots>
-                        <enabled>false</enabled>
+                        <enabled>true</enabled>
                     </snapshots>
                 </repository>
             </repositories>
-        </profile>
-
-        <profile>
-            <id>lightwell-remediated</id>
-            <repositories>
-                <repository>
-                    <id>lightwell-remediated</id>
-                    <name>Red Hat Lightwell Network - Remediated</name>
-                    <url>https://packages.redhat.com/lightwell/java/remediated</url>
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>${{ values.artifactRepositoryManager }}-maven-public</id>
+                    <name>${{ values.artifactRepositoryManager }} Maven Public</name>
+                    <url>${{ values.artifactRepositoryUrl }}</url>
                     <releases>
                         <enabled>true</enabled>
                     </releases>
                     <snapshots>
-                        <enabled>false</enabled>
-                    </snapshots>
-                </repository>
-            </repositories>
-        </profile>
-
-        <profile>
-            <id>lightwell-predisclosure</id>
-            <repositories>
-                <repository>
-                    <id>lightwell-predisclosure</id>
-                    <name>Red Hat Lightwell Network - Predisclosure</name>
-                    <url>https://packages.redhat.com/lightwell/java/predisclosure/</url>
-                    <releases>
                         <enabled>true</enabled>
-                    </releases>
-                    <snapshots>
-                        <enabled>false</enabled>
                     </snapshots>
-                </repository>
-            </repositories>
+                </pluginRepository>
+            </pluginRepositories>
         </profile>
     </profiles>
 
     <activeProfiles>
-        <activeProfile>lightwell-validated</activeProfile>
-        <activeProfile>lightwell-remediated</activeProfile>
-        <!-- <activeProfile>lightwell-predisclosure</activeProfile> -->
+        <activeProfile>${{ values.artifactRepositoryManager }}</activeProfile>
     </activeProfiles>
 
 </settings>
