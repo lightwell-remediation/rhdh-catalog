@@ -18,6 +18,9 @@ metadata:
     - url: "https://github.com/${{ values.organization }}/${{ values.name }}"
       title: GitHub Repository
       icon: github
+    - url: "https://workspaces.openshift.com/#https://github.com/${{ values.organization }}/${{ values.name }}"
+      title: OpenShift Dev Spaces (VS Code)
+      icon: web
 spec:
   type: service
   lifecycle: experimental
