@@ -10,15 +10,8 @@ import org.springframework.context.annotation.Configuration;
 /**
  * The authorization-code side of the sample.
  *
- * <p>Until this existed the application was a resource server and nothing
- * else: it validated a bearer token and never touched the authorization code
- * machinery. That made it depend on {@code cxf-rt-rs-security-oauth2} without
- * ever executing the part of it the CVEs are about — affected in the bill of
- * materials, not reachable in practice.
- *
- * <p>Issuing and redeeming codes through {@link AuditedCodeDataProvider} makes
- * the flawed class genuinely reachable, which is what gives the remediation
- * demo a defect to point at rather than a version number to bump.
+ * <p>Registers a single client and issues and redeems authorization codes for
+ * it through {@link AuditedCodeDataProvider}.
  */
 @Configuration
 public class AuthorizationServerConfig {
