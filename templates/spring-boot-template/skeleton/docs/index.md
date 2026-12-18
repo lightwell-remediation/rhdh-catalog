@@ -27,8 +27,6 @@ Repository: <https://github.com/${{ values.organization }}/${{ values.name }}>
 Build and run details are in [Build and run](BUILD-AND-RUN.md). From the repository root:
 
 ```bash
-export LW_USERNAME="REPLACE_WITH_YOUR_LW_USERNAME"
-export LW_PASSWORD="REPLACE_WITH_YOUR_LW_PASSWORD"
 mvn -s settings.xml spring-boot:run
 ```
 

@@ -20,14 +20,6 @@ Lightwell Network — suitable as a starting point for lightweight services or e
 
 ## 📋 Prerequisites
 
-Before building, configure Maven access to the Lightwell repositories (see
-[docs/BUILD-AND-RUN.md](./docs/BUILD-AND-RUN.md)):
-
-```bash
-export LW_USERNAME="REPLACE_WITH_YOUR_LW_USERNAME"
-export LW_PASSWORD="REPLACE_WITH_YOUR_LW_PASSWORD"
-```
-
 Always pass the configuration file `settings.xml`:
 
 ```bash
@@ -69,7 +61,7 @@ See [docs/BUILD-AND-RUN.md](./docs/BUILD-AND-RUN.md) for credentials, TLS, and t
 | Path | Description |
 |------|-------------|
 | `pom.xml` | Maven build, dependencies, OpenAPI Generator plugin |
-| `settings.xml` | Lightwell Maven profiles and server credentials (`-s settings.xml`) |
+| `settings.xml` | Maven mirror `${{ values.artifactRepositoryUrl }}` (`-s settings.xml`) |
 | `openapi/openapi.yaml` | OpenAPI 3 contract — source of truth for public REST API |
 | `src/main/java/com/redhat/lightwell/Application.java` | Spring Boot entry point |
 | `src/main/java/com/redhat/lightwell/controller/GreetingController.java` | REST controller for greetings |

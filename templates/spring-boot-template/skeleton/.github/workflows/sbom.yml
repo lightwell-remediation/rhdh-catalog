@@ -24,9 +24,6 @@ jobs:
           cache: maven
 
       - name: Build the application jar
-        env: 
-          LW_USERNAME: ${{ secrets.LW_USERNAME }}
-          LW_PASSWORD: ${{ secrets.LW_PASSWORD }}      
         run: mvn -s settings.xml -DskipTests package
 
       - name: Install the latest Syft release

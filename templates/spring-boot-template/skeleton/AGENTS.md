@@ -15,15 +15,11 @@ Do not upgrade Spring Boot or Java without an explicit request.
 
 ## 🔐 Environment (required)
 
-Maven resolves dependencies from Red Hat Lightwell repositories. Export credentials before any
-`mvn` command (see [docs/BUILD-AND-RUN.md](docs/BUILD-AND-RUN.md)):
+Maven resolves dependencies through the repository manager in `settings.xml`, which is integrated
+with Red Hat Lightwell Network repositories (see [docs/BUILD-AND-RUN.md](docs/BUILD-AND-RUN.md)).
 
-```bash
-export LW_USERNAME='XXXXXXX|your-service-account'
-export LW_PASSWORD='your-token'
-```
-
-Never commit credentials. `settings.xml` references `${env.LW_USERNAME}` and `${env.LW_PASSWORD}`.
+`settings.xml` mirrors dependency resolution through `${{ values.artifactRepositoryUrl }}`
+using the `${{ values.artifactRepositoryManager }}` profile. Do not commit credentials.
 
 ## 📁 Project structure
 
@@ -147,5 +143,4 @@ public class ItemController {
 
 - Never hard-code passwords, API keys, or tokens; use environment variables or Spring `@ConfigurationProperties`.
 - Validate and sanitize external input at controller boundaries.
-- Set `LW_USERNAME` and `LW_PASSWORD` for Lightwell Maven repository access; optional TLS trust via
-  `MAVEN_OPTS` (see [docs/BUILD-AND-RUN.md](docs/BUILD-AND-RUN.md)).
+- Optional TLS trust is set with `MAVEN_OPTS` (see [docs/BUILD-AND-RUN.md](docs/BUILD-AND-RUN.md)).

@@ -3,12 +3,12 @@
 > design with OpenAPI contract and sample greetings endpoint.
 
 Stack: Spring Boot 2.7.18, Java 17, Maven. GroupId: `com.redhat.lightwell`. Base package: `com.redhat.lightwell`.
-Dependencies: Red Hat Lightwell Network Maven repos via `settings.xml` (requires `LW_USERNAME`, `LW_PASSWORD`).
+Dependencies: Red Hat Lightwell Network Maven repositories through the repository manager in `settings.xml`.
 
 ## Project context
 - [Agent guide (AGENTS.md)](./AGENTS.md): Build commands, coding conventions, boundaries, and doc map for coding agents
 - [README](./README.md): Human-oriented overview and component index
-- [Maven settings](./settings.xml): Lightwell validated + remediated repository profiles
+- [Maven settings](./settings.xml): `${{ values.artifactRepositoryManager }}` mirror at `${{ values.artifactRepositoryUrl }}`
 
 ## Architecture & design
 - [Architecture](./docs/ARCHITECTURE.md): Layered design, API-first flow, Lightwell dependency resolution

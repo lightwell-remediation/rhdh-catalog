@@ -53,19 +53,13 @@ Contract reference: [API.md](./API.md). Conventions: [CONVENTIONS.md](./CONVENTI
 
 ## 📦 Lightwell dependency resolution
 
-Dependencies are resolved from **Red Hat Lightwell Network** Maven repositories configured in
-`settings.xml` at the repository root.
+Dependencies are resolved through the repository manager configured in `settings.xml`. That manager
+is integrated with **Red Hat Lightwell Network** Maven repositories.
 
-| Profile | URL suffix | Typical use |
-|---------|------------|-------------|
-| `lightwell-validated` | `/java/validated` | Standard validated artifacts |
-| `lightwell-remediated` | `/java/remediated` | Remediated versions (e.g. `2.7.18.rhlw-00003`) |
+The `${{ values.artifactRepositoryManager }}` profile mirrors every remote repository through
+`${{ values.artifactRepositoryUrl }}`.
 
-Authentication uses environment variables `LW_USERNAME` and `LW_PASSWORD` (never committed).
-Remediated dependency versions in `pom.xml` are commented by default; uncomment when pulling from
-the remediated stream.
-
-Build and credential setup: [BUILD-AND-RUN.md](./BUILD-AND-RUN.md).
+Build setup: [BUILD-AND-RUN.md](./BUILD-AND-RUN.md).
 
 ## 🧰 Technology stack
 
@@ -76,7 +70,7 @@ Build and credential setup: [BUILD-AND-RUN.md](./BUILD-AND-RUN.md).
 | Web | Spring Web (`spring-boot-starter-web`) |
 | Validation | Spring Validation (`spring-boot-starter-validation`) |
 | Build | Maven |
-| Dependency repos | Red Hat Lightwell (`settings.xml` profiles) |
+| Dependency repos | `${{ values.artifactRepositoryManager }}` mirror in `settings.xml` |
 | API contract | OpenAPI 3 (`openapi/openapi.yaml`) |
 | API documentation UI | springdoc-openapi (Swagger UI) |
 | Code generation | OpenAPI Generator Maven plugin |
