@@ -82,10 +82,12 @@ spec:
           type: string
           description: Full URL of the Trusted Profile Analyzer instance that receives the SBOM.
           ui:autofocus: true
+          pattern: "^https?://\\S+$"
         ssoRoute:
           title: SSO route
           type: string
           description: Full URL of the SSO service used to obtain the Trusted Profile Analyzer access token.
+          pattern: "^https?://\\S+$"
         tpaRealm:
           title: SSO realm
           type: string
