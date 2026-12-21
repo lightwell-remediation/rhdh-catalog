@@ -8,7 +8,7 @@ metadata:
     github.com/project-slug: "${{ values.organization }}/${{ values.name }}"
     backstage.io/source-location: "url:https://github.com/${{ values.organization }}/${{ values.name }}/tree/main/"
     backstage.io/kubernetes-namespace: "lightwell-agents"
-    backstage.io/kubernetes-label-selector: "app.kubernetes.io/part-of=lightwell"
+    backstage.io/kubernetes-label-selector: "app.kubernetes.io/part-of=lightwell,lightwell.dev/application=${{ values.organization }}-${{ values.name }}"
     tekton.dev/cicd: "true"
   tags:
     - java
