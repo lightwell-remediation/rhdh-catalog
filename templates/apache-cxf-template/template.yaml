@@ -80,12 +80,12 @@ spec:
         tpaRoute:
           title: Trusted Profile Analyzer route
           type: string
-          description: Host or https URL of the Trusted Profile Analyzer instance that receives the SBOM.
+          description: Full URL of the Trusted Profile Analyzer instance that receives the SBOM.
           ui:autofocus: true
         ssoRoute:
           title: SSO route
           type: string
-          description: Host or https URL of the SSO service used to obtain the Trusted Profile Analyzer access token.
+          description: Full URL of the SSO service used to obtain the Trusted Profile Analyzer access token.
         tpaRealm:
           title: SSO realm
           type: string

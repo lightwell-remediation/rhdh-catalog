@@ -21,7 +21,7 @@ metadata:
     - url: "https://workspaces.openshift.com/#https://github.com/${{ values.organization }}/${{ values.name }}"
       title: OpenShift Dev Spaces (VS Code)
       icon: web
-    - url: "{% if values.tpaRoute is startingwith 'http://' or values.tpaRoute is startingwith 'https://' %}${{ values.tpaRoute }}{% else %}https://${{ values.tpaRoute }}{% endif %}"
+    - url: "${{ values.tpaRoute }}"
       title: Red Hat Trusted Profile Analyzer
       icon: web
 spec:
