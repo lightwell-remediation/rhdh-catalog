@@ -69,6 +69,40 @@ spec:
             plugin repository, and prefixes their ids with the repository manager type.
           default: https://nexus-nexus.apps-crc.testing/repository/maven-public/
           format: uri
+    - title: Red Hat Trusted Profile Analyzer Integration
+      required:
+        - tpaRoute
+        - ssoRoute
+        - tpaClientId
+        - tpaClientSecret
+        - tpaRealm
+      properties:
+        tpaRoute:
+          title: Trusted Profile Analyzer route
+          type: string
+          description: Host or https URL of the Trusted Profile Analyzer instance that receives the SBOM.
+          ui:autofocus: true
+        ssoRoute:
+          title: SSO route
+          type: string
+          description: Host or https URL of the SSO service used to obtain the Trusted Profile Analyzer access token.
+        tpaRealm:
+          title: SSO realm
+          type: string
+          description: SSO realm used in the token request.
+          default: trustify
+        tpaClientId:
+          title: SSO client id
+          type: string
+          description: OIDC client id used to request the Trusted Profile Analyzer access token.
+          default: cli
+        tpaClientSecret:
+          title: SSO client secret
+          type: string
+          description: >
+            OIDC client secret used to request the Trusted Profile Analyzer access token.
+            Stored as the GitHub Actions secret TPA_OIDC_CLIENT_SECRET, not in the repository.
+          ui:field: Secret
   steps:
     - id: declare-catalog-info
       name: Declare catalog-info.yaml
@@ -104,6 +138,13 @@ spec:
         defaultBranch: main
         protectDefaultBranch: false
         gitCommitMessage: "chore: initial commit"
+        repoVariables:
+          TPA_ROUTE: ${{ parameters.tpaRoute }}
+          KEYCLOAK_ROUTE: ${{ parameters.ssoRoute }}
+          TPA_OIDC_CLIENT_ID: ${{ parameters.tpaClientId }}
+          TPA_OIDC_REALM: ${{ parameters.tpaRealm }}
+        secrets:
+          TPA_OIDC_CLIENT_SECRET: ${{ secrets.tpaClientSecret }}
 
     - id: register
       name: Register component and API in the catalog

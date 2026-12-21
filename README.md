@@ -95,7 +95,7 @@ Onboards the Spring Boot proof of concept from [lw-spring-boot-sample](https://g
 
 #### Parameters
 
-The form has two steps.
+The form has three steps.
 
 **Application details**
 
@@ -112,11 +112,21 @@ The form has two steps.
 | Artifact Repository Manager | Nexus | Maven `settings.xml` repository manager integrated with Lightwell Network. Choices: Nexus, JFrog Artifactory |
 | Artifact repository URL | `https://nexus-nexus.apps-crc.testing/repository/maven-public/` | Full repository URL written into the Maven mirror, repository, and plugin repository. Ids are prefixed with the manager type |
 
+**Red Hat Trusted Profile Analyzer Integration**
+
+| Parameter | Default | Used for |
+| --- | --- | --- |
+| Trusted Profile Analyzer route |  | Actions variable `TPA_ROUTE` |
+| SSO route |  | Actions variable `KEYCLOAK_ROUTE` |
+| SSO client id | `cli` | Actions variable `TPA_OIDC_CLIENT_ID` |
+| SSO client secret |  | Actions secret `TPA_OIDC_CLIENT_SECRET` |
+| SSO realm | `trustify` | Actions variable `TPA_OIDC_REALM` |
+
 #### Workflow
 
 1. **Declare catalog-info.yaml** renders `templates/spring-boot-template/catalog/catalog-info.yaml` with the service component and an OpenAPI entity. The component provides `<name>-api`, and the API definition is loaded from `openapi/openapi.yaml`.
 2. **Fetch skeleton** renders `templates/spring-boot-template/skeleton/` into the repository contents. GitHub Actions workflow files are copied without templating.
-3. **Publish to GitHub** creates a public repository at `github.com/<organization>/<name>` on branch `main`.
+3. **Publish to GitHub** creates a public repository at `github.com/<organization>/<name>` on branch `main`. The TPA and SSO routes, client id, and realm are stored as Actions variables. The SSO client secret is stored as the Actions secret `TPA_OIDC_CLIENT_SECRET`.
 4. **Register component and API in the catalog** imports `/catalog-info.yaml` from that repository. Developer Hub registers both the service and the API from that file.
 
 #### Generated repository
@@ -124,9 +134,8 @@ The form has two steps.
 The new repository keeps the sample source layout: Maven project, `settings.xml`, OpenAPI contract, application and test sources, logos, agent guides, and these workflows:
 
 - `.github/workflows/sbom.yml`
-- `.github/workflows/upload-sbom.yml`
 
-`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`. The generated
+`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. The generated
 component includes a TechDocs site (`mkdocs.yml` and `docs/index.md`) that links to the
 documents already in `docs/`.
 

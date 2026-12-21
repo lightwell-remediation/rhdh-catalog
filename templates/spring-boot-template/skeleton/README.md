@@ -138,25 +138,22 @@ Human guide: [docs/API.md](./docs/API.md) · Contract: [openapi/openapi.yaml](./
 
 ## ⚙️ GitHub workflows
 
-The workflows in `.github/workflows` generate `sbom.json` and upload it to Trusted Profile Analyzer.
+The workflow in `.github/workflows/sbom.yml` generates `sbom.json` and uploads it to Trusted Profile Analyzer.
 
-Add these Actions secrets under **Settings → Secrets and variables → Actions**. `LW_USERNAME` and `LW_PASSWORD` are the same
-Lightwell credentials used locally with `settings.xml`.
+The template creates these Actions variables and the secret `TPA_OIDC_CLIENT_SECRET` when it publishes the repository.
 
-| Secret | Used by |
-| --- | --- |
-| `LW_USERNAME` | SBOM generation |
-| `LW_PASSWORD` | SBOM generation |
+| Name | Kind | Used for |
+| --- | --- | --- |
+| `TPA_ROUTE` | Variable | Trusted Profile Analyzer route |
+| `KEYCLOAK_ROUTE` | Variable | SSO route |
+| `TPA_OIDC_CLIENT_ID` | Variable | OIDC client id |
+| `TPA_OIDC_REALM` | Variable | SSO realm |
+| `TPA_OIDC_CLIENT_SECRET` | Secret | OIDC client secret |
 
-### 📦 Generate SBOM
+### 📦 Generate and upload SBOM
 
 `.github/workflows/sbom.yml` runs on every push that changes `pom.xml`. It builds the jar with `mvn -s settings.xml -DskipTests package`,
-using `LW_USERNAME` and `LW_PASSWORD`, then installs the latest [Syft](https://github.com/anchore/syft) release.
+then installs the latest [Syft](https://github.com/anchore/syft) release.
 The scan writes `sbom.json` at the repository root and sets the application name and version from `pom.xml`. When the file changes,
 the workflow commits it as `github-actions[bot]` with the message `chore: update SBOM for <version>`.
-
-### 📤 Upload SBOM to Trusted Profile Analyzer
-
-`.github/workflows/upload-sbom.yml` runs on demand. It reads `sbom.json` and uploads it to a Trusted Profile Analyzer instance.
-Each run asks for the TPA route, the Keycloak route, the OIDC client id, the client secret, and the realm.
-The component label is the Maven project name from `pom.xml`.
+The last step reads `sbom.json` and uploads it to Trusted Profile Analyzer. It requests an access token from the SSO route with the OIDC client id and the `TPA_OIDC_CLIENT_SECRET` repository secret. The component label is the Maven project name from `pom.xml`.
