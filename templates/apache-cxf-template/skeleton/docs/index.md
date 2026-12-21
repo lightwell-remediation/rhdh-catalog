@@ -95,8 +95,4 @@ syft scan file:./target/${{ values.name }}-1.0.0-SNAPSHOT.jar \
   --scope deep-squashed --enrich java --select-catalogers +java-archive-cataloger | jq '.metadata.component.type = "application"' > sbom.json
 ```
 
-`.github/workflows/sbom.yml` runs on every push that changes `pom.xml`. It builds the jar, scans it with Syft, and commits `sbom.json` when the file changes.
-
-`.github/workflows/upload-sbom.yml` runs on demand. It reads `sbom.json` and uploads it to a Trusted Profile Analyzer instance. Each run asks for the TPA route, the Keycloak route, the OIDC client id, the client secret, and the realm.
-
-`LW_USERNAME` and `LW_PASSWORD` are GitHub Actions secrets. They are the same Lightwell credentials used locally with `settings.xml`.
+`.github/workflows/sbom.yml` runs on every push that changes `pom.xml`. It builds the jar, scans it with Syft, and commits `sbom.json` when the file changes. The last step uploads `sbom.json` to Trusted Profile Analyzer using the Actions variables and the `TPA_OIDC_CLIENT_SECRET` repository secret created by the software template.

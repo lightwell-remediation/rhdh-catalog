@@ -7,7 +7,7 @@ and the default organization entities.
 
 The Developer Hub instance needs:
 
-- a GitHub integration for `github.com` whose token can create and push repositories in the target organization
+- a GitHub integration for `github.com` whose token can create and push repositories in the target organization, and can create Actions secrets and variables
 - the scaffolder GitHub module that provides `publish:github`
 - catalog registration permission when RBAC is enabled: `catalog.entity.create` and `catalog.location.create`
 
@@ -45,7 +45,7 @@ Onboards the Spring Boot and Apache CXF service from [lw-apache-cxf-sample](http
 
 #### Parameters
 
-The form has two steps.
+The form has three steps.
 
 **Application details**
 
@@ -62,11 +62,21 @@ The form has two steps.
 | Artifact Repository Manager | Nexus | Maven `settings.xml` repository manager integrated with Lightwell Network. Choices: Nexus, JFrog Artifactory |
 | Artifact repository URL | `https://nexus-nexus.apps-crc.testing/repository/maven-public/` | Full repository URL written into the Maven mirror, repository, and plugin repository. Ids are prefixed with the manager type |
 
+**Red Hat Trusted Profile Analyzer Integration**
+
+| Parameter | Default | Used for |
+| --- | --- | --- |
+| Trusted Profile Analyzer route |  | Actions variable `TPA_ROUTE` |
+| SSO route |  | Actions variable `KEYCLOAK_ROUTE` |
+| SSO client id | `cli` | Actions variable `TPA_OIDC_CLIENT_ID` |
+| SSO client secret |  | Actions secret `TPA_OIDC_CLIENT_SECRET` |
+| SSO realm | `trustify` | Actions variable `TPA_OIDC_REALM` |
+
 #### Workflow
 
 1. **Declare catalog-info.yaml** renders `templates/apache-cxf-template/catalog/catalog-info.yaml` for the new component, with TechDocs and the GitHub project slug.
 2. **Fetch skeleton** renders `templates/apache-cxf-template/skeleton/` into the repository contents. GitHub Actions workflow files are copied without templating.
-3. **Publish to GitHub** creates a public repository at `github.com/<organization>/<name>` on branch `main`.
+3. **Publish to GitHub** creates a public repository at `github.com/<organization>/<name>` on branch `main`. The TPA and SSO routes, client id, and realm are stored as Actions variables. The SSO client secret is stored as the Actions secret `TPA_OIDC_CLIENT_SECRET`.
 4. **Register in the catalog** imports `/catalog-info.yaml` from that repository into Developer Hub.
 
 #### Generated repository
@@ -74,9 +84,8 @@ The form has two steps.
 The new repository keeps the sample source layout: Maven project, `settings.xml`, application and test sources, logos, and these workflows:
 
 - `.github/workflows/sbom.yml`
-- `.github/workflows/upload-sbom.yml`
 
-`sbom.yml` still generates `sbom.json` on the first push that changes `pom.xml`. The generated
+`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. The generated
 component includes a TechDocs site (`mkdocs.yml` and `docs/`) so Developer Hub can publish
 documentation for every new project.
 
