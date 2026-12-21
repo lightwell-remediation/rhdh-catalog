@@ -112,6 +112,7 @@ spec:
         values:
           name: ${{ parameters.name }}
           organization: ${{ parameters.organization }}
+          tpaRoute: ${{ parameters.tpaRoute }}
 
     - id: fetch-skeleton
       name: Fetch skeleton
