@@ -124,3 +124,11 @@ then installs the latest [Syft](https://github.com/anchore/syft) release.
 The scan writes `sbom.json` at the repository root and sets the application name and version from `pom.xml`. When the file changes,
 the workflow commits it as `github-actions[bot]` with the message `chore: update SBOM for <version>`.
 The last step reads `sbom.json` and uploads it to Trusted Profile Analyzer. It requests an access token from the SSO route with the OIDC client id and the `TPA_OIDC_CLIENT_SECRET` repository secret.
+
+### 🔒️ Renovate
+
+`.github/workflows/renovate.yml` runs every Monday at 05:00 UTC and on demand. `renovate.json` checks these repositories on the artifact repository base URL:
+
+- `/repository/maven-public/`
+- `/repository/lightwell-remediated/`
+- `/repository/lightwell-validated/`

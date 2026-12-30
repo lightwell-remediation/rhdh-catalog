@@ -14,7 +14,7 @@
         <mirror>
             <id>${{ values.artifactRepositoryManager }}-maven-public</id>
             <name>${{ values.artifactRepositoryManager }} Maven Public</name>
-            <url>${{ values.artifactRepositoryUrl }}</url>
+            <url>${{ values.artifactRepositoryUrl }}/repository/maven-public/</url>
             <mirrorOf>*</mirrorOf>
         </mirror>
     </mirrors>
@@ -26,7 +26,7 @@
                 <repository>
                     <id>${{ values.artifactRepositoryManager }}-maven-public</id>
                     <name>${{ values.artifactRepositoryManager }} Maven Public</name>
-                    <url>${{ values.artifactRepositoryUrl }}</url>
+                    <url>${{ values.artifactRepositoryUrl }}/repository/maven-public/</url>
                     <releases>
                         <enabled>true</enabled>
                     </releases>
@@ -39,7 +39,7 @@
                 <pluginRepository>
                     <id>${{ values.artifactRepositoryManager }}-maven-public</id>
                     <name>${{ values.artifactRepositoryManager }} Maven Public</name>
-                    <url>${{ values.artifactRepositoryUrl }}</url>
+                    <url>${{ values.artifactRepositoryUrl }}/repository/maven-public/</url>
                     <releases>
                         <enabled>true</enabled>
                     </releases>

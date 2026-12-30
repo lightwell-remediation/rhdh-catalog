@@ -57,7 +57,7 @@ Dependencies are resolved through the repository manager configured in `settings
 is integrated with **Red Hat Lightwell Network** Maven repositories.
 
 The `${{ values.artifactRepositoryManager }}` profile mirrors every remote repository through
-`${{ values.artifactRepositoryUrl }}`.
+`${{ values.artifactRepositoryUrl }}/repository/maven-public/`.
 
 Build setup: [BUILD-AND-RUN.md](./BUILD-AND-RUN.md).
 

@@ -61,14 +61,12 @@ spec:
             - Nexus
             - JFrog Artifactory
         artifactRepositoryUrl:
-          title: Artifact repository URL
+          title: Artifact repository base URL
           type: string
           description: >
-            Full URL of the Nexus or JFrog Artifactory repository Maven uses to resolve
-            dependencies. settings.xml writes this URL into the mirror, repository, and
-            plugin repository, and prefixes their ids with the repository manager type.
-          default: https://nexus-nexus.apps-crc.testing/repository/maven-public/
-          format: uri
+            Base URL of the Nexus or JFrog Artifactory server, without a repository path.
+          default: https://nexus-nexus.apps-crc.testing
+          pattern: "^https?://[^/\\s]+$"
     - title: Red Hat Trusted Profile Analyzer Integration
       required:
         - tpaRoute

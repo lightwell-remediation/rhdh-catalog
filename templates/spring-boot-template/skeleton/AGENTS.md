@@ -18,7 +18,7 @@ Do not upgrade Spring Boot or Java without an explicit request.
 Maven resolves dependencies through the repository manager in `settings.xml`, which is integrated
 with Red Hat Lightwell Network repositories (see [docs/BUILD-AND-RUN.md](docs/BUILD-AND-RUN.md)).
 
-`settings.xml` mirrors dependency resolution through `${{ values.artifactRepositoryUrl }}`
+`settings.xml` mirrors dependency resolution through `${{ values.artifactRepositoryUrl }}/repository/maven-public/`
 using the `${{ values.artifactRepositoryManager }}` profile. Do not commit credentials.
 
 ## 📁 Project structure

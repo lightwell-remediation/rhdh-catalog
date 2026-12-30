@@ -60,7 +60,7 @@ The form has three steps.
 | --- | --- | --- |
 | Red Hat Dependency Analytics backend | `https://rhda.rhcloud.com` | Backend URL written to `.vscode/settings.json` for application scans |
 | Artifact Repository Manager | Nexus | Maven `settings.xml` repository manager integrated with Lightwell Network. Choices: Nexus, JFrog Artifactory |
-| Artifact repository URL | `https://nexus-nexus.apps-crc.testing/repository/maven-public/` | Full repository URL written into the Maven mirror, repository, and plugin repository. Ids are prefixed with the manager type |
+| Artifact repository base URL | `https://nexus-nexus.apps-crc.testing` | Base URL of Nexus or Artifactory. Maven uses `/repository/maven-public/`. Renovate also checks `/repository/lightwell-remediated/` and `/repository/lightwell-validated/` |
 
 **Red Hat Trusted Profile Analyzer Integration**
 
@@ -84,8 +84,9 @@ The form has three steps.
 The new repository keeps the sample source layout: Maven project, `settings.xml`, application and test sources, logos, and these workflows:
 
 - `.github/workflows/sbom.yml`
+- `.github/workflows/renovate.yml`
 
-`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. The generated
+`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. The generated
 component includes a TechDocs site (`mkdocs.yml` and `docs/`) so Developer Hub can publish
 documentation for every new project.
 
@@ -110,7 +111,7 @@ The form has three steps.
 | --- | --- | --- |
 | Red Hat Dependency Analytics backend | `https://rhda.rhcloud.com` | Backend URL written to `.vscode/settings.json` for application scans |
 | Artifact Repository Manager | Nexus | Maven `settings.xml` repository manager integrated with Lightwell Network. Choices: Nexus, JFrog Artifactory |
-| Artifact repository URL | `https://nexus-nexus.apps-crc.testing/repository/maven-public/` | Full repository URL written into the Maven mirror, repository, and plugin repository. Ids are prefixed with the manager type |
+| Artifact repository base URL | `https://nexus-nexus.apps-crc.testing` | Base URL of Nexus or Artifactory. Maven uses `/repository/maven-public/`. Renovate also checks `/repository/lightwell-remediated/` and `/repository/lightwell-validated/` |
 
 **Red Hat Trusted Profile Analyzer Integration**
 
@@ -134,8 +135,9 @@ The form has three steps.
 The new repository keeps the sample source layout: Maven project, `settings.xml`, OpenAPI contract, application and test sources, logos, agent guides, and these workflows:
 
 - `.github/workflows/sbom.yml`
+- `.github/workflows/renovate.yml`
 
-`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. The generated
+`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. The generated
 component includes a TechDocs site (`mkdocs.yml` and `docs/index.md`) that links to the
 documents already in `docs/`.
 

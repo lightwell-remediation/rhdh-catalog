@@ -23,7 +23,7 @@ This project ships a **`settings.xml`** at the repository root. Maven resolves d
 through the repository manager selected for this project. That manager is integrated with Red Hat
 Lightwell Network repositories.
 
-`settings.xml` mirrors every remote repository through `${{ values.artifactRepositoryUrl }}`
+`settings.xml` mirrors every remote repository through `${{ values.artifactRepositoryUrl }}/repository/maven-public/`
 and activates the `${{ values.artifactRepositoryManager }}` profile. The mirror, repository, and
 plugin repository ids are `${{ values.artifactRepositoryManager }}-maven-public`.
 
@@ -131,7 +131,7 @@ workflow.
 
 | File | Purpose |
 |------|---------|
-| `settings.xml` | Maven mirror `${{ values.artifactRepositoryUrl }}`; profile `${{ values.artifactRepositoryManager }}` |
+| `settings.xml` | Maven mirror `${{ values.artifactRepositoryUrl }}/repository/maven-public/`; profile `${{ values.artifactRepositoryManager }}` |
 | `.mavenrc.example` | Template for optional `~/.mavenrc` (TLS trust store, `JAVA_HOME`) |
 | `src/main/resources/application.properties` | Default application settings (`server.port=8080`) |
 
