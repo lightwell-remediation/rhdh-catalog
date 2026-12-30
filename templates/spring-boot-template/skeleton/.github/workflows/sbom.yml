@@ -7,7 +7,6 @@ on:
     paths:
       - pom.xml
   pull_request:
-    types: [opened, synchronize, reopened]
     paths:
       - pom.xml
 
