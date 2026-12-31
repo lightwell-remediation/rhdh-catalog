@@ -45,7 +45,7 @@ Onboards the Spring Boot and Apache CXF service from [lw-apache-cxf-sample](http
 
 #### Parameters
 
-The form has three steps.
+The form has four steps.
 
 **Application details**
 
@@ -72,12 +72,20 @@ The form has three steps.
 | SSO client secret |  | Actions secret `TPA_OIDC_CLIENT_SECRET` |
 | SSO realm | `trustify` | Actions variable `TPA_OIDC_REALM` |
 
+**Lightwell remediation trigger** (optional)
+
+| Parameter | Default | Used for |
+| --- | --- | --- |
+| Remediation trigger URL |  | Payload URL of a repository webhook on `pull_request` events. Empty: no webhook |
+| Remediation trigger secret |  | That webhook's secret, checked by the trigger on every delivery |
+
 #### Workflow
 
 1. **Declare catalog-info.yaml** renders `templates/apache-cxf-template/catalog/catalog-info.yaml` for the new component, with TechDocs and the GitHub project slug.
 2. **Fetch skeleton** renders `templates/apache-cxf-template/skeleton/` into the repository contents. GitHub Actions workflow files are copied without templating.
 3. **Publish to GitHub** creates a public repository at `github.com/<organization>/<name>` on branch `main`. The TPA and SSO routes, client id, and realm are stored as Actions variables. The SSO client secret is stored as the Actions secret `TPA_OIDC_CLIENT_SECRET`.
-4. **Register in the catalog** imports `/catalog-info.yaml` from that repository into Developer Hub.
+4. **Connect the remediation trigger** runs only when the trigger URL is set. It adds a repository webhook on `pull_request` events, content type JSON, with the trigger secret, so each Renovate pull request starts a Lightwell remediation that delivers to that same pull request. The Developer Hub GitHub integration token needs **Webhooks: Read and write** on the organization's repositories.
+5. **Register in the catalog** imports `/catalog-info.yaml` from that repository into Developer Hub.
 
 #### Generated repository
 
@@ -86,7 +94,7 @@ The new repository keeps the sample source layout: Maven project, `settings.xml`
 - `.github/workflows/sbom.yml`
 - `.github/workflows/renovate.yml`
 
-`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. The generated
+`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. `renovate.yml` runs only on demand, from **Actions → Renovate Dependency & Vulnerability Check → Run workflow**. The generated
 component includes a TechDocs site (`mkdocs.yml` and `docs/`) so Developer Hub can publish
 documentation for every new project.
 
@@ -96,7 +104,7 @@ Onboards the Spring Boot proof of concept from [lw-spring-boot-sample](https://g
 
 #### Parameters
 
-The form has three steps.
+The form has four steps.
 
 **Application details**
 
@@ -123,12 +131,20 @@ The form has three steps.
 | SSO client secret |  | Actions secret `TPA_OIDC_CLIENT_SECRET` |
 | SSO realm | `trustify` | Actions variable `TPA_OIDC_REALM` |
 
+**Lightwell remediation trigger** (optional)
+
+| Parameter | Default | Used for |
+| --- | --- | --- |
+| Remediation trigger URL |  | Payload URL of a repository webhook on `pull_request` events. Empty: no webhook |
+| Remediation trigger secret |  | That webhook's secret, checked by the trigger on every delivery |
+
 #### Workflow
 
 1. **Declare catalog-info.yaml** renders `templates/spring-boot-template/catalog/catalog-info.yaml` with the service component and an OpenAPI entity. The component provides `<name>-api`, and the API definition is loaded from `openapi/openapi.yaml`.
 2. **Fetch skeleton** renders `templates/spring-boot-template/skeleton/` into the repository contents. GitHub Actions workflow files are copied without templating.
 3. **Publish to GitHub** creates a public repository at `github.com/<organization>/<name>` on branch `main`. The TPA and SSO routes, client id, and realm are stored as Actions variables. The SSO client secret is stored as the Actions secret `TPA_OIDC_CLIENT_SECRET`.
-4. **Register component and API in the catalog** imports `/catalog-info.yaml` from that repository. Developer Hub registers both the service and the API from that file.
+4. **Connect the remediation trigger** runs only when the trigger URL is set. It adds a repository webhook on `pull_request` events, content type JSON, with the trigger secret, so each Renovate pull request starts a Lightwell remediation that delivers to that same pull request. The Developer Hub GitHub integration token needs **Webhooks: Read and write** on the organization's repositories.
+5. **Register component and API in the catalog** imports `/catalog-info.yaml` from that repository. Developer Hub registers both the service and the API from that file.
 
 #### Generated repository
 
@@ -137,7 +153,7 @@ The new repository keeps the sample source layout: Maven project, `settings.xml`
 - `.github/workflows/sbom.yml`
 - `.github/workflows/renovate.yml`
 
-`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. The generated
+`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. `renovate.yml` runs only on demand, from **Actions → Renovate Dependency & Vulnerability Check → Run workflow**. The generated
 component includes a TechDocs site (`mkdocs.yml` and `docs/index.md`) that links to the
 documents already in `docs/`.
 

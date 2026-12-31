@@ -1,9 +1,8 @@
 name: 🔒️ Renovate Dependency & Vulnerability Check
 
 on:
-  schedule:
-    # Runs every Monday at 05:00 UTC (06:00 CET)
-    - cron: "0 5 * * 1"
+  # On demand only (Actions → Run workflow). Each Renovate pull request starts
+  # a Lightwell remediation, so the runs are started when someone wants them.
   workflow_dispatch:
     inputs:
       logLevel:

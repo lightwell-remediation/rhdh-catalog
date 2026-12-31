@@ -103,6 +103,28 @@ spec:
             OIDC client secret used to request the Trusted Profile Analyzer access token.
             Stored as the GitHub Actions secret TPA_OIDC_CLIENT_SECRET, not in the repository.
           ui:field: Secret
+    - title: Lightwell remediation trigger
+      description: >
+        Optional. Connects the repository to the Lightwell remediation pipeline,
+        so that each Renovate pull request starts a remediation that adds the
+        exploit tests and the version to that same pull request. Leave the URL
+        empty to skip it.
+      properties:
+        remediationWebhookUrl:
+          title: Remediation trigger URL
+          type: string
+          description: >
+            Route of the remediate-renovate EventListener
+            (https://lightwell-renovate-trigger-lightwell-agents.apps.<cluster-domain>).
+          pattern: "^(https://\\S+)?$"
+        remediationWebhookSecret:
+          title: Remediation trigger secret
+          type: string
+          description: >
+            Shared secret the trigger checks every delivery against (Secret
+            lightwell-renovate-webhook in lightwell-agents). Stored only in the
+            repository webhook.
+          ui:field: Secret
   steps:
     - id: declare-catalog-info
       name: Declare catalog-info.yaml
@@ -146,6 +168,17 @@ spec:
           TPA_OIDC_REALM: ${{ parameters.tpaRealm }}
         secrets:
           TPA_OIDC_CLIENT_SECRET: ${{ secrets.tpaClientSecret }}
+    - id: remediation-webhook
+      name: Connect the remediation trigger
+      if: ${{ parameters.remediationWebhookUrl }}
+      action: github:webhook
+      input:
+        repoUrl: "github.com?owner=${{ parameters.organization }}&repo=${{ parameters.name }}"
+        webhookUrl: ${{ parameters.remediationWebhookUrl }}
+        webhookSecret: ${{ secrets.remediationWebhookSecret }}
+        events:
+          - pull_request
+        contentType: json
 
     - id: register
       name: Register component and API in the catalog
