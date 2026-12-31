@@ -85,7 +85,10 @@ jobs:
             echo "sbom.json is unchanged"
             exit 0
           fi
-          git commit -m "chore: update SBOM for ${version}"
+          # [skip ci]: this commit only changes sbom.json. GitHub holds the
+          # other pull request workflows (Maven) for approval when a bot
+          # pushes it, and verifying a commit that changes no code is no use.
+          git commit -m "chore: update SBOM for ${version} [skip ci]"
           git push origin "HEAD:${branch}"
 
       - name: Get TPA access token
