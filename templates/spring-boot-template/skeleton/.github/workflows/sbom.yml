@@ -1,14 +1,19 @@
 name: 📦 Generate SBOM
 
 on:
+  # main: the inventory follows every change to the dependencies.
+  # Pull request: only when the remediation labels it. That label is added
+  # last, after the release commit, so it is what guarantees a new version of
+  # the application exists. Listening to every push to the pull request made
+  # the SBOM commit relaunch this workflow, and Syft's output is never
+  # identical (serialNumber, timestamp, jar hash), so it looped.
   push:
     branches:
       - main
     paths:
       - pom.xml
   pull_request:
-    paths:
-      - pom.xml
+    types: [labeled]
 
 permissions:
   contents: write
@@ -16,6 +21,7 @@ permissions:
 jobs:
   sbom:
     name: Generate sbom.json
+    if: github.event_name == 'push' || github.event.label.name == 'lightwell/remediated'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
