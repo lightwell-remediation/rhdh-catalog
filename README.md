@@ -94,7 +94,7 @@ The new repository keeps the sample source layout: Maven project, `settings.xml`
 - `.github/workflows/sbom.yml`
 - `.github/workflows/renovate.yml`
 
-`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. The generated
+`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. `renovate.yml` runs only on demand, from **Actions → Renovate Dependency & Vulnerability Check → Run workflow**. The generated
 component includes a TechDocs site (`mkdocs.yml` and `docs/`) so Developer Hub can publish
 documentation for every new project.
 
@@ -153,7 +153,7 @@ The new repository keeps the sample source layout: Maven project, `settings.xml`
 - `.github/workflows/sbom.yml`
 - `.github/workflows/renovate.yml`
 
-`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. The generated
+`sbom.yml` generates `sbom.json` on the first push that changes `pom.xml`, then uploads that file to Trusted Profile Analyzer. `renovate.json` points Renovate at the Maven public, remediated, and validated repositories on the artifact repository base URL. `renovate.yml` runs only on demand, from **Actions → Renovate Dependency & Vulnerability Check → Run workflow**. The generated
 component includes a TechDocs site (`mkdocs.yml` and `docs/index.md`) that links to the
 documents already in `docs/`.
 
