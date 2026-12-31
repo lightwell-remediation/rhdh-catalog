@@ -34,9 +34,13 @@ jobs:
         run: mvn -s settings.xml -DskipTests package
 
       - name: Install the latest Syft release
+        env:
+          # Authenticated calls to the GitHub API get a per-repository rate
+          # limit; anonymous ones share the runner's IP and can answer 403.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          syft_version="$(curl -fsSL https://api.github.com/repos/anchore/syft/releases/latest | jq -r .tag_name)"
+          syft_version="$(curl -fsSL -H "Authorization: Bearer ${GITHUB_TOKEN}" https://api.github.com/repos/anchore/syft/releases/latest | jq -r .tag_name)"
           test -n "${syft_version}"
           test "${syft_version}" != "null"
           echo "Installing Syft ${syft_version} from the GitHub release"
